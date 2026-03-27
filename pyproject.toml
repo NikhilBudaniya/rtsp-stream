@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rtsp-stream"
+version = "0.1.0"
+description = "Lightweight, thread-based RTSP video stream reader with automatic reconnection."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+keywords = ["rtsp", "video", "stream", "opencv", "camera", "reconnect"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "opencv-python>=4.5",
+    "numpy>=1.21",
+]
+
+[[project.authors]]
+name = "Nikhil Budaniya"
+
+[project.urls]
+Homepage = "https://github.com/nikhil/rtsp-stream"
+Repository = "https://github.com/nikhil/rtsp-stream"
+Issues = "https://github.com/nikhil/rtsp-stream/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "pytest-mock>=3",
+    "build",
+    "twine",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["rtsp_stream*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
